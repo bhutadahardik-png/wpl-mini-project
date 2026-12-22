@@ -1,11 +1,12 @@
 /**
  * TechNest - Backend API helpers
- * All store data (catalogue, orders, contact messages, repair bookings) lives in MongoDB
+ * All store data (catalogue, orders, contact messages, repair bookings) lives in the Neon Postgres database
  * behind the Express backend in /backend.
  */
 
-// Same origin when the site is served by the backend, otherwise point at the local backend
-const API_BASE = location.port === "5000" ? "/api" : "http://localhost:5000/api";
+// Same origin when deployed or served by the backend, otherwise point at the local backend
+const isLocalPage = ["", "localhost", "127.0.0.1"].includes(location.hostname);
+const API_BASE = isLocalPage && location.port !== "5000" ? "http://localhost:5000/api" : "/api";
 
 async function apiRequest(path, options = {}) {
   const res = await fetch(API_BASE + path, {
@@ -32,7 +33,7 @@ function apiGetSync(path) {
   }
 }
 
-// Map a MongoDB product document onto the shape the storefront uses (numeric `id`)
+// Map a database product record onto the shape the storefront uses (numeric `id`)
 function fromApiProduct(doc) {
   return { ...doc, id: doc.productId };
 }

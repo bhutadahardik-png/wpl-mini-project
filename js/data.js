@@ -261,7 +261,7 @@ const ACCESSORIES = [
 // Laptops the admin removed from the storefront (restorable from the dashboard)
 const LAPTOPS_REMOVED = [];
 
-// Load the live catalogue from MongoDB, replacing the built-in data above.
+// Load the live catalogue from the Neon Postgres database, replacing the built-in data above.
 // If the backend is offline, the built-in catalogue is used as-is.
 (function loadCatalogueFromBackend() {
   if (typeof apiGetSync !== "function") return;

@@ -1,7 +1,7 @@
 /**
  * TechNest - Admin Portal Logic & Response Management Engine
  * Manages Admin Auth state and displays all customer responses (Orders, Contact Inquiries, Service Requests).
- * All data is read from and written to MongoDB through the backend API (js/api.js).
+ * All data is read from and written to the database through the backend API (js/api.js).
  */
 
 const ADMIN_AUTH_KEY = "technest_admin_auth";
@@ -25,7 +25,7 @@ function isAdminLoggedIn() {
   return localStorage.getItem(ADMIN_AUTH_KEY) === "true";
 }
 
-// Perform Login (verified against the Admin collection in MongoDB)
+// Perform Login (verified against the admins table in the database)
 async function performAdminLogin(username, password) {
   try {
     await apiRequest("/admin/login", { method: "POST", body: { username, password } });
@@ -88,7 +88,7 @@ async function setupAdminDashboard() {
 
 /**
  * Laptop Pricing, Discount & Catalogue Management
- * Every change is saved to MongoDB, so it is live on the home page, catalogue, cart and
+ * Every change is saved to the database, so it is live on the home page, catalogue, cart and
  * checkout for every visitor.
  */
 const ADMIN_IMG_PLACEHOLDER = "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=100&q=60";
