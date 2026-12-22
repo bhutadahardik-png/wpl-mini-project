@@ -345,7 +345,7 @@ function openEnquiryModal(productName) {
     modalTitle.textContent = productName;
     modal.style.display = "flex";
   } else {
-    alert(`Thank you for your interest in ${productName}! Please visit our store or call +91 98765 43210 for purchase.`);
+    alert(`Thank you for your interest in ${productName}! Please visit our store to purchase.`);
   }
 }
 
